@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>tiruvallurdmk.com — Uma Mageshwaran (Tiruvallur) — Community Information</title>
+  <meta name="description" content="Neutral bilingual (English / தமிழ்) community information site for Uma Mageshwaran, Tiruvallur. Includes Tamil Nadu government welfare scheme summaries across departments." />
+  <meta name="author" content="Neutral template" />
+  <style>
+    :root{
+      --bg:#fff6f6;
+      --card:#fff;
+      --muted:#4b4b4b;
+      --accent-dark:#b71c1c;
+      --accent:#e53935;
+      --accent-2:#fdd835;
+      --accent-3:#111;
+      --glass: rgba(255,255,255,0.9);
+      --radius:12px;
+      --shadow: 0 10px 30px rgba(15,20,25,0.08);
+      --maxw:1200px;
+      --eng-font: "Inter", "Segoe UI", Arial, sans-serif;
+      --ta-font: "Noto Sans Tamil", "Latha", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:var(--eng-font); background:var(--bg); color:#111;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; padding:18px;
+    }
+    .wrap{max-width:var(--maxw);margin:0 auto}
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:84px;height:84px;border-radius:12px;background:linear-gradient(135deg,var(--accent-dark),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px;box-shadow:var(--shadow)}
+    .title{font-size:18px;font-weight:800}
+    .subtitle{color:var(--muted);font-size:13px}
+    .lang{display:flex;gap:8px}
+    .btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:#fff;cursor:pointer;font-weight:700}
+
+    /* banner */
+    .banner{border-radius:12px;padding:12px;background:linear-gradient(90deg,rgba(229,57,53,0.04),rgba(250,229,102,0.02));display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;border:1px solid rgba(0,0,0,0.03)}
+    .domain{font-weight:900;color:var(--accent-dark)}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:16px}
+    .profile-card{display:flex;gap:14px;align-items:center;padding:14px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.03)}
+    .profile-photo{width:160px;height:160px;border-radius:10px;overflow:hidden;border:6px solid rgba(0,0,0,0.04)}
+    .profile-photo img{width:100%;height:100%;object-fit:cover}
+    .meta h1{margin:0;font-size:22px}
+    .meta p{margin:6px 0;color:var(--muted)}
+
+    .center-banner{margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,0.04)}
+    .center-banner img{width:100%;height:360px;object-fit:cover;display:block}
+
+    /* page sections */
+    section.card{margin-top:14px;padding:14px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.03)}
+    .schemes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+    .scheme{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fffaf6);border:1px solid rgba(0,0,0,0.03)}
+    .scheme h3{margin:0;color:var(--accent-dark);font-size:15px}
+    .scheme p{margin:8px 0;color:var(--muted);font-size:14px}
+    .dept{margin-top:12px}
+    .dept h4{margin:0 0 8px 0;color:var(--accent-dark)}
+    .dept ul{margin:0 0 8px 18px;color:var(--muted);font-size:14px}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+
+    .contact-form{display:grid;gap:8px;margin-top:12px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+    button.primary{background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:#fff;border:none;padding:10px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+
+    footer{margin-top:18px;padding:12px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,0.03);color:var(--muted)}
+
+    @media (max-width:880px){.gallery{grid-template-columns:repeat(2,1fr)}.center-banner img{height:220px}}
+    @media (max-width:520px){.gallery{grid-template-columns:1fr}.profile-photo{width:120px;height:120px}}
+
+    /* tamil font switch */
+    .tamil{font-family:var(--ta-font),var(--eng-font)}
+
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo">TVD</div>
+        <div>
+          <div class="title" id="site-title">tiruvallurdmk.com — Community Information</div>
+          <div class="subtitle" id="site-sub">Uma Mageshwaran — Tiruvallur (Neutral community portal)</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="font-size:13px;color:var(--muted)">Neutral informational website — bilingual</div>
+        <div class="lang">
+          <button class="btn" id="btn-en">English</button>
+          <button class="btn" id="btn-ta">தமிழ்</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="banner">
+      <div>
+        <div class="domain">tiruvallurdmk.com</div>
+        <div class="note" style="color:var(--muted);font-size:13px">Community information portal for Uma Mageshwaran — neutral factual content only</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:800">Uma Mageshwaran</div>
+        <div style="color:var(--muted);font-size:13px">Tiruvallur constituency</div>
+      </div>
+    </div>
+
+    <!-- HERO: profile + center image -->
+    <div class="hero">
+      <div class="profile-card">
+        <div class="profile-photo" id="profile-photo">
+          <!-- user asked to use first image as profile start -->
+          <img src="https://i.ibb.co/TqwKPNTm/102480.jpg" alt="Uma Mageshwaran profile">
+        </div>
+        <div class="meta">
+          <h1 id="name">Uma Mageshwaran</h1>
+          <p id="role">Community information & public service — Tiruvallur</p>
+          <div style="margin-top:10px">
+            <nav style="display:flex;gap:8px;flex-wrap:wrap">
+              <a href="#about">About</a>
+              <a href="#schemes">Schemes</a>
+              <a href="#departments">Departments</a>
+              <a href="#gallery">Gallery</a>
+              <a href="#contact">Contact</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-banner" id="center-banner">
+        <!-- user asked to use second image as center/main banner -->
+        <img src="https://i.ibb.co/9mYrz6hB/102495.jpg" alt="center banner">
+      </div>
+
+      <!-- ABOUT -->
+      <section class="card" id="about">
+        <h2>About — Neutral profile</h2>
+        <p style="color:var(--muted);">This page is a neutral, factual community information resource for residents of the Tiruvallur constituency. Replace this paragraph with an accurate biography and office details for Uma Mageshwaran. The design uses a red–black–yellow palette (inspired only) and intentionally does not include any party emblem or flag images.</p>
+        <div style="margin-top:10px;color:var(--muted)">
+          <strong>Office (example):</strong><br>
+          Tiruvallur Constituency Office — Phone: +91 44 0000 0000 — Email: contact@tiruvallurdmk.com
+        </div>
+      </section>
+
+      <!-- SCHEMES: large detailed section covering many departments -->
+      <section class="card" id="schemes">
+        <h2>Comprehensive Tamil Nadu Government Schemes (department-wise, neutral)</h2>
+        <p style="color:var(--muted)">Below are neutral, factual summaries of major government schemes across Tamil Nadu departments. These summaries are intended for information only; verify eligibility and current details on official department portals.</p>
+
+        <!-- Schemes grid (short cards) -->
+        <div class="schemes-grid">
+          <!-- Women & Child -->
+          <article class="scheme">
+            <h3>Kalaignar Magalir Urimai Thittam — Monthly support to women</h3>
+            <p>Unconditional monthly cash transfers to eligible women householders (example: ₹1,000 per month in recent implementations). The scheme aims to improve household resilience and women's financial autonomy; payments are routed via DBT to bank accounts and beneficiary lists are managed by the Social Welfare Department.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Vidiyal Payanam / Zero-ticket bus travel for women</h3>
+            <p>Free or cashless travel for eligible women, transgender persons and certain other groups on ordinary-fare government buses. Implemented to increase mobility for women and reduce transport costs; check transport and social welfare portals for card issuance and eligibility.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Amma / Government Canteens — Subsidised meals</h3>
+            <p>State-operated canteens provide heavily subsidised meals to low-income residents. The initiative supports food security and urban poor nutrition through municipal and state-run outlets.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Mid-Day Meal & School Support</h3>
+            <p>Midday meals in schools, scholarships, uniforms and academic support aim to improve child nutrition, retention and learning outcomes. Programmes are administered by the School Education Department.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Social Security & Pension Schemes</h3>
+            <p>Pensions for senior citizens, widows and differently-abled persons, including monthly pension disbursements and targeted grants managed by the Social Welfare Department.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Youth Employment & Skill Development</h3>
+            <p>Vocational training centres, placement-linked skilling, entrepreneurship support and loans to SHGs. Programmes are offered by the Department of Youth Welfare and Skill Development and allied agencies.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Housing & Urban Development</h3>
+            <p>Affordable housing initiatives, slum improvement programmes and assistance for low-income home construction or renovation. Urban local bodies and state housing boards administer site allocation and subsidies.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Agriculture & Farmer Support</h3>
+            <p>Input subsidies, crop insurance linkages, farm mechanization support, and extension services aimed at raising productivity and stabilizing farmer incomes; consult Agriculture Department notices for crop-specific schemes.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Health Programs & Public Health</h3>
+            <p>Primary health centre strengthening, mobile medical units, hospital upgrades, and public health outreach (immunisation drives, maternal and child health services).</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Transport & Infrastructure</h3>
+            <p>Road construction, bus fleet modernization, rural connectivity projects and online transport services. The Transport and Highways departments manage large-scale infrastructure projects and maintenance programmes.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Women’s Self-Help Groups (SHGs) & Microfinance</h3>
+            <p>Credit support, capacity building, market linkages and cluster development for SHGs; many districts run SHG federations and enterprise development cells.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Rural Development & Panchayat Services</h3>
+            <p>Panchayat-level project funds, water supply projects, sanitation drives and rural livelihoods programmes such as NREGS (national) linked with state implementation enhancements.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Environment & Water Resource Management</h3>
+            <p>Catchment conservation, groundwater recharge, tank restoration, and watershed projects executed under state water resource plans and rural development schemes.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Industry, Trade & MSME Support</h3>
+            <p>Incentives for small and medium enterprises, industrial corridor proposals, credit guarantees, and promotion of local manufacturing through industrial promotion boards.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Culture, Language & Arts</h3>
+            <p>Support for cultural activities, grants to artists, preservation of local heritage and festivals assistance; the Department of Culture issues periodic grants and event support schemes.</p>
+          </article>
+
+          <article class="scheme">
+            <h3>Women’s Safety & Legal Aid</h3>
+            <p>Hotlines, women’s help desks, legal aid services, and training for police response; many districts have dedicated helpline numbers and one-stop centres for survivors of violence.</p>
+          </article>
+        </div>
+
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">
+          <strong>Verification:</strong> For each scheme consult the respective Tamil Nadu government department web pages and district-level eSevai / tehsil offices for the most recent circulars, beneficiary lists and application forms.
+        </div>
+      </section>
+
+      <!-- DEPARTMENTS: long detailed coverage -->
+      <section class="card" id="departments">
+        <h2>Department-wise Detailed Summaries (expanded)</h2>
+
+        <!-- WOMEN & CHILD -->
+        <div class="dept" id="dept-women">
+          <h4>Women & Child Development</h4>
+          <ul>
+            <li><strong>Cash Transfers:</strong> Monthly payments to eligible women household heads to provide direct financial support. Records are maintained through beneficiary databases and Aadhaar-linked bank DBT systems where applicable.</li>
+            <li><strong>Anganwadi & ICDS:</strong> Integrated Child Development Services (ICDS) provide supplementary nutrition, early childhood education and mother-child health interventions via Anganwadi centres.</li>
+            <li><strong>Self-Help Groups (SHGs):</strong> Promotion of SHG federations, revolving funds, skill training and market access through district missions.</li>
+            <li><strong>Women Helplines & Legal Aid:</strong> 24/7 helplines, one-stop centres and subsidized legal aid for survivors and those seeking redress.</li>
+          </ul>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="dept" id="dept-education">
+          <h4>Education & Skill Development</h4>
+          <ul>
+            <li><strong>Mid-Day Meals:</strong> Nutrition support to school children, providing hot cooked food in government and aided schools.</li>
+            <li><strong>Scholarships:</strong> Merit and need-based scholarships for school and higher education to improve access.</li>
+            <li><strong>Vocational Training & ITIs:</strong> Skill training through Industrial Training Institutes (ITIs), community colleges and skill mission programmes to enhance employability.</li>
+            <li><strong>Digital Classrooms:</strong> Initiatives to equip schools with digital learning resources and teacher training for blended learning.</li>
+          </ul>
+        </div>
+
+        <!-- HEALTH -->
+        <div class="dept" id="dept-health">
+          <h4>Health & Family Welfare</h4>
+          <ul>
+            <li><strong>Primary Health Centres & PHCs:</strong> Strengthening rural and urban PHCs with staff, medicines and infrastructure.</li>
+            <li><strong>Immunisation Programs:</strong> Childhood immunisation drives and maternal health services under state & central support.</li>
+            <li><strong>Hospital Upgrades:</strong> Investments in district hospitals, trauma care and specialty services to reduce referral loads to metropolitan hospitals.</li>
+            <li><strong>Mobile Medical Units:</strong> Outreach clinics for remote habitations and screening camps.</li>
+          </ul>
+        </div>
+
+        <!-- AGRICULTURE -->
+        <div class="dept" id="dept-agri">
+          <h4>Agriculture & Farmer Welfare</h4>
+          <ul>
+            <li><strong>Input Subsidies:</strong> Support for seeds, fertilizers, micro-irrigation and essential inputs to reduce costs for smallholders.</li>
+            <li><strong>Crop Insurance & MSP Linkages:</strong> Government facilitation for crop risk cover and procurement arrangements where applicable.</li>
+            <li><strong>Extension Services:</strong> Farmer field schools, demonstration plots, and soil testing labs to encourage best practices.</li>
+            <li><strong>Market Access:</strong> Support for farmer producer organisations, market yards and cold chain subsidies.</li>
+          </ul>
+        </div>
+
+        <!-- TRANSPORT -->
+        <div class="dept" id="dept-transport">
+          <h4>Transport & Highways</h4>
+          <ul>
+            <li><strong>Public Transport:</strong> Expansion of bus services, suburban connectivity and concessions for special beneficiary categories.</li>
+            <li><strong>Road Projects:</strong> State highway upgrades, rural roads and maintenance funds for local bodies.</li>
+            <li><strong>Transport Cards & Concessions:</strong> Electronic travel cards for concessionary travel and simplified issuance processes via eSevai centers.</li>
+          </ul>
+        </div>
+
+        <!-- URBAN & HOUSING -->
+        <div class="dept" id="dept-urban">
+          <h4>Housing & Urban Development</h4>
+          <ul>
+            <li><strong>Affordable Housing:</strong> Subsidised housing units, interest subvention for EWS families and slum rehabilitation programmes.</li>
+            <li><strong>Urban Services:</strong> Solid waste management, water supply projects and urban poverty alleviation schemes executed by municipal corporations.</li>
+            <li><strong>Property & Tenancy Assistance:</strong> Schemes for rehabilitation of street vendors and micro-entrepreneurs within urban plans.</li>
+          </ul>
+        </div>
+
+        <!-- RURAL DEVELOPMENT -->
+        <div class="dept" id="dept-rural">
+          <h4>Rural Development & Panchayat Administration</h4>
+          <ul>
+            <li><strong>Panchayat Grants:</strong> Block and village-level funds for local infrastructure and maintenance.</li>
+            <li><strong>Livelihoods:</strong> Support for rural artisans, animal husbandry units and small farm diversification projects.</li>
+            <li><strong>Water & Sanitation:</strong> Rural water supply schemes, community toilets and household sanitation subsidies.</li>
+          </ul>
+        </div>
+
+        <!-- FINANCE & TAX -->
+        <div class="dept" id="dept-finance">
+          <h4>State Finance & Revenue</h4>
+          <ul>
+            <li><strong>Budget Priorities:</strong> Annual budgets allocate funds to flagship schemes; public budget documents list allocations across departments.</li>
+            <li><strong>Tax & Fee Waivers:</strong> Targeted waivers and exemptions to stimulate sectors such as MSME and agro-processing.</li>
+            <li><strong>Direct Benefit Transfer:</strong> DBT mechanisms are used extensively to transfer subsidies and pensions directly to beneficiaries' bank accounts.</li>
+          </ul>
+        </div>
+
+        <!-- INDUSTRY -->
+        <div class="dept" id="dept-industry">
+          <h4>Industry, Commerce & MSME</h4>
+          <ul>
+            <li><strong>Incentive Schemes:</strong> Capital subsidies, power tariff concessions and land allotment policies to attract investment and promote local manufacturing.</li>
+            <li><strong>MSME Support:</strong> Credit linkages, technology upgrades and market promotion assistance for small industries.</li>
+          </ul>
+        </div>
+
+        <!-- ENVIRONMENT -->
+        <div class="dept" id="dept-environment">
+          <h4>Environment & Water Resources</h4>
+          <ul>
+            <li><strong>Watershed Projects:</strong> Soil and water conservation measures to reduce erosion and improve groundwater recharge.</li>
+            <li><strong>Urban Greenery & Parks:</strong> City-level greening programmes and pollution control initiatives.</li>
+          </ul>
+        </div>
+
+        <!-- CULTURE -->
+        <div class="dept" id="dept-culture">
+          <h4>Culture, Tourism & Language</h4>
+          <ul>
+            <li><strong>Tourism Promotion:</strong> Development of heritage sites, tourism circuits and festival promotion for cultural economy support.</li>
+            <li><strong>Grants to Artists:</strong> Scholarships, awards and event grants for performing and visual artists.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <!-- GALLERY -->
+      <section class="card" id="gallery">
+        <h2>Gallery</h2>
+        <p style="color:var(--muted)">Images supplied by the site owner. Confirm permissions before publishing.</p>
+        <div class="gallery">
+          <img src="https://i.ibb.co/TqwKPNTm/102480.jpg" alt="102480">
+          <img src="https://i.ibb.co/GL3S02T/102486.jpg" alt="102486">
+          <img src="https://i.ibb.co/Fk5cBWZS/102491.jpg" alt="102491">
+          <img src="https://i.ibb.co/Gvy5TnX1/102500.jpg" alt="102500">
+          <img src="https://i.ibb.co/HDTVxwGZ/IMG-6984.jpg" alt="IMG-6984">
+          <img src="https://i.ibb.co/gFrGbJpG/102493.jpg" alt="102493">
+          <img src="https://i.ibb.co/9mYrz6hB/102495.jpg" alt="102495">
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="card" id="contact">
+        <h2>Contact & Public Feedback</h2>
+        <p style="color:var(--muted)">Use this section to list factual office contact details or to collect civic feedback. This template's form is a demonstration; connect a secure backend to enable submissions.</p>
+
+        <form class="contact-form" id="contact-form">
+          <input type="text" id="cname" placeholder="Your name">
+          <input type="email" id="cemail" placeholder="Email">
+          <input type="text" id="csubject" placeholder="Subject">
+          <textarea id="cmessage" rows="6" placeholder="Message (civic query or service request)"></textarea>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="button" class="primary" id="send-btn">Send (demo)</button>
+            <div id="status" style="color:var(--muted)"></div>
+          </div>
+        </form>
+
+      </section>
+
+    </div> <!-- hero end -->
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="max-width:68%">
+          <strong>Sources & verification</strong>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px;line-height:1.5">
+            <div>This page provides neutral summaries only. Verify scheme details, beneficiary rules and application processes on official Tamil Nadu government department pages and district eSevai portals.</div>
+          </div>
+        </div>
+        <div style="text-align:right;color:var(--muted)">
+          <div>Neutral informational template — not campaign material</div>
+          <div style="margin-top:6px">Built for: tiruvallurdmk.com — Uma Mageshwaran (Tiruvallur)</div>
+        </div>
+      </div>
+    </footer>
+
+  </div> <!-- wrap end -->
+
+  <script>
+    // Bilingual switcher: headings and core UI copy
+    const tr = {
+      en: {
+        siteTitle: 'tiruvallurdmk.com — Community Information',
+        siteSub: 'Uma Mageshwaran — Tiruvallur (Neutral community portal)',
+        name: 'Uma Mageshwaran',
+        role: 'Community information & public service — Tiruvallur',
+        aboutHeading: 'About — Neutral profile',
+        schemesHeading: 'Comprehensive Tamil Nadu Government Schemes (department-wise, neutral)',
+        departmentsHeading: 'Department-wise Detailed Summaries (expanded)',
+        galleryHeading: 'Gallery',
+        contactHeading: 'Contact & Public Feedback',
+        sendBtn: 'Send (demo)'
+      },
+      ta: {
+        siteTitle: 'tiruvallurdmk.com — சமூக தகவல்',
+        siteSub: 'உமா மகேஷ்வரன் — திருவள்ளூர் (நியாயமான தகவல்)',
+        name: 'உமா மகேஷ்வரன்',
+        role: 'சமூக தகவல் & பொதுப் சேவை — திருவள்ளூர்',
+        aboutHeading: 'பற்றி — நியாயமான சுயவிவரம்',
+        schemesHeading: 'தமிழ்நாடு அரசு நலத்திட்டங்களின் முழுமையான சுருக்கம் (துறைவாரம்)',
+        departmentsHeading: 'துறை வாரியான விரிவான சுருக்கங்கள்',
+        galleryHeading: 'கேலரி',
+        contactHeading: 'தொடர்பு & பொது கருத்து',
+        sendBtn: 'அனுப்புக (டெமோ)'
+      }
+    };
+
+    function setLang(l){
+      const s = tr[l] || tr.en;
+      document.getElementById('site-title').textContent = s.siteTitle;
+      document.getElementById('site-sub').textContent = s.siteSub;
+      document.getElementById('name').textContent = s.name;
+      document.getElementById('role').textContent = s.role;
+      // headings
+      document.querySelector('#about h2').textContent = s.aboutHeading || 'About';
+      document.querySelector('#schemes h2').textContent = s.schemesHeading || 'Schemes';
+      document.querySelector('#departments h2').textContent = s.departmentsHeading || 'Departments';
+      document.querySelector('#gallery h2').textContent = s.galleryHeading || 'Gallery';
+      document.querySelector('#contact h2').textContent = s.contactHeading || 'Contact';
+      document.getElementById('send-btn').textContent = s.sendBtn || 'Send';
+
+      // Tamil font toggle
+      if(l === 'ta') document.body.classList.add('tamil'); else document.body.classList.remove('tamil');
+    }
+
+    // Default English
+    setLang('en');
+    document.getElementById('btn-en').addEventListener('click', ()=> setLang('en'));
+    document.getElementById('btn-ta').addEventListener('click', ()=> setLang('ta'));
+
+    // Demo send
+    document.getElementById('send-btn').addEventListener('click', ()=>{
+      document.getElementById('status').textContent = 'Message prepared (demo). Connect a backend to enable sending.';
+      setTimeout(()=>{ document.getElementById('status').textContent = ''; },6000);
+    });
+
+    // Make gallery images keyboard-focusable
+    document.querySelectorAll('.gallery img').forEach(img=>{ img.tabIndex=0; img.addEventListener('keydown', e=>{ if(e.key === 'Enter') window.open(img.src,'_blank'); }); });
+  </script>
+</body>
+</html>
